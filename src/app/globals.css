@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy: #0c2d6a;
+  --color-pink: #ff99b7;
+  --color-cream: #fef4f4;
+  --color-off-white: #f5f5f5;
+  --color-red-tint: rgba(196, 38, 19, 0.07);
+  --color-pink-tint: rgba(255, 153, 183, 0.14);
+  --color-red-accent: #c42613;
+  --shadow-card: 0 4px 30px rgba(23, 98, 154, 0.1);
+  --shadow-card-elevated:
+    0 2px 8px rgba(0, 0, 0, 0.06), 0 4px 30px rgba(23, 98, 154, 0.24),
+    0 14px 48px rgba(23, 98, 154, 0.16);
+  --shadow-hero: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-navy: #0c2d6a;
+  --color-pink: #ff99b7;
+  --color-cream: #fef4f4;
+  --color-off-white: #f5f5f5;
+  --color-red-tint: rgba(196, 38, 19, 0.07);
+  --color-pink-tint: rgba(255, 153, 183, 0.14);
+  --color-red-accent: #c42613;
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-georgia);
+  --shadow-card: 0 4px 30px rgba(23, 98, 154, 0.1);
+  --shadow-card-elevated:
+    0 2px 8px rgba(0, 0, 0, 0.06), 0 4px 30px rgba(23, 98, 154, 0.24),
+    0 14px 48px rgba(23, 98, 154, 0.16);
+  --shadow-hero: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.text-shadow-hero {
+  text-shadow: var(--shadow-hero);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
