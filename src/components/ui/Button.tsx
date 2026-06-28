@@ -2,21 +2,28 @@ import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary-sm" | "primary-md" | "primary-lg" | "inverse" | "light";
 
-type ButtonProps = React.ComponentPropsWithoutRef<"a"> & {
-  variant?: ButtonVariant;
-};
-
 const variants: Record<ButtonVariant, string> = {
   "primary-sm":
-    "bg-navy text-white text-base md:text-xl lg:text-2xl px-6 py-3 min-h-[44px] md:min-h-[56px]",
+    "bg-navy text-white text-[0.9375rem] md:text-base lg:text-base px-5 py-3 min-h-[44px] sm:px-6 md:min-h-[48px]",
   "primary-md":
-    "bg-navy text-white text-xl md:text-2xl lg:text-[2rem] px-8 py-4 min-h-[52px] md:min-h-[68px]",
+    "bg-navy text-white text-base md:text-lg lg:text-lg px-6 py-3.5 min-h-[48px] sm:px-7 sm:py-4 sm:min-h-[50px] md:min-h-[52px]",
   "primary-lg":
-    "bg-navy text-white text-xl md:text-2xl lg:text-[2.5rem] px-10 py-5 min-h-[72px] md:min-h-[102px]",
+    "bg-navy text-white text-base sm:text-lg md:text-lg lg:text-xl px-7 py-4 min-h-[52px] sm:min-h-[56px] sm:px-8 md:min-h-[60px] lg:min-h-[64px] lg:px-10",
   inverse:
-    "bg-off-white text-navy text-xl md:text-2xl lg:text-[2rem] px-8 py-4 min-h-[52px] md:min-h-[68px]",
+    "bg-off-white text-navy text-base md:text-lg lg:text-xl px-6 py-3.5 min-h-[48px] sm:px-7 sm:py-4 sm:min-h-[52px] md:min-h-[56px]",
   light:
-    "bg-off-white text-navy text-lg md:text-xl lg:text-[2.5rem] px-8 py-4 min-h-[56px] md:min-h-[86px]",
+    "bg-off-white text-navy text-base md:text-lg lg:text-xl px-6 py-3.5 min-h-[48px] sm:min-h-[52px] sm:px-7 sm:py-4 md:min-h-[58px]",
+};
+
+const baseClass =
+  "font-display inline-flex items-center justify-center rounded-xl text-center leading-[1.4] transition-all duration-200 hover:brightness-110 hover:shadow-lg active:scale-[0.98] active:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-80";
+
+export function buttonClassName(variant: ButtonVariant = "primary-sm", className?: string) {
+  return cn(baseClass, variants[variant], className);
+}
+
+type ButtonProps = React.ComponentPropsWithoutRef<"a"> & {
+  variant?: ButtonVariant;
 };
 
 export function Button({
@@ -26,17 +33,25 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <a
-      className={cn(
-        "font-display inline-flex items-center justify-center rounded-xl text-center leading-[1.4] transition-all duration-200",
-        "hover:brightness-110 hover:shadow-lg active:scale-[0.98] active:brightness-95",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy",
-        variants[variant],
-        className,
-      )}
-      {...props}
-    >
+    <a className={buttonClassName(variant, className)} {...props}>
       {children}
     </a>
+  );
+}
+
+type SubmitButtonProps = React.ComponentPropsWithoutRef<"button"> & {
+  variant?: ButtonVariant;
+};
+
+export function SubmitButton({
+  variant = "primary-sm",
+  className,
+  children,
+  ...props
+}: SubmitButtonProps) {
+  return (
+    <button type="submit" className={buttonClassName(variant, className)} {...props}>
+      {children}
+    </button>
   );
 }

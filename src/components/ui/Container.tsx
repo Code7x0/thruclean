@@ -14,7 +14,7 @@ export function Container({
   return (
     <Tag
       className={cn(
-        "mx-auto w-full max-w-[1920px] px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20",
+        "mx-auto w-full min-w-0 max-w-[1320px] px-5 sm:px-6 md:px-10 lg:px-12",
         className,
       )}
     >

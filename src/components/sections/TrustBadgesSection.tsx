@@ -39,7 +39,7 @@ const badges = [
 export function TrustBadgesSection() {
   return (
     <section
-      className="bg-white pt-[68px] pb-[119px]"
+      className="overflow-x-clip bg-white pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20"
       aria-label="Trust indicators"
     >
       {/* Desktop — Figma absolute positions on 1920 canvas */}
@@ -61,7 +61,7 @@ export function TrustBadgesSection() {
               />
             </div>
             <p
-              className="font-body shrink-0 text-[35px] leading-normal text-black"
+              className="font-body shrink-0 text-2xl leading-snug text-black"
               style={{ width: badge.labelW }}
             >
               {badge.label}
@@ -70,26 +70,31 @@ export function TrustBadgesSection() {
         ))}
       </div>
 
-      {/* Mobile / tablet — stacked grid with side padding */}
-      <ul className="mx-auto grid max-w-[1920px] grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 md:px-10 lg:hidden">
-        {badges.map((badge) => (
-          <li key={badge.label} className="flex items-center gap-[25px]">
-            <div className="relative flex h-[82px] w-[75px] shrink-0 items-center justify-center overflow-visible rounded-[15px] bg-pink">
-              <Image
-                src={badge.icon}
-                alt=""
-                aria-hidden
-                width={badge.iconW}
-                height={badge.iconH}
-                className="max-h-none w-auto object-contain"
-              />
-            </div>
-            <p className="font-body text-xl leading-normal text-black md:text-2xl">
-              {badge.label}
-            </p>
-          </li>
-        ))}
-      </ul>
+      {/* Mobile — compact horizontal scroll; Tablet — clean 2/4-col grid */}
+      <div className="min-w-0 overflow-hidden lg:hidden">
+        <ul className="flex w-full max-w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:w-auto sm:grid-cols-2 sm:gap-x-6 sm:gap-y-7 sm:overflow-visible sm:px-6 md:grid-cols-4 md:gap-x-5 md:px-10 [&::-webkit-scrollbar]:hidden">
+          {badges.map((badge) => (
+            <li
+              key={badge.label}
+              className="flex w-[72%] shrink-0 snap-start items-center gap-2.5 sm:w-auto sm:shrink"
+            >
+              <div className="relative flex h-14 w-12 shrink-0 items-center justify-center overflow-visible rounded-[12px] bg-pink sm:h-16 sm:w-14">
+                <Image
+                  src={badge.icon}
+                  alt=""
+                  aria-hidden
+                  width={badge.iconW}
+                  height={badge.iconH}
+                  className="max-h-[52px] w-auto object-contain sm:max-h-[60px]"
+                />
+              </div>
+              <p className="font-body min-w-0 text-sm leading-snug text-black sm:text-base md:text-lg">
+                {badge.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

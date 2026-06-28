@@ -47,8 +47,8 @@ function FeatureCard({
   iconSize,
 }: (typeof features)[number]) {
   return (
-    <article className="relative mx-auto h-[256px] w-full max-w-[720px] overflow-hidden rounded-[10px] bg-white shadow-card md:h-[256px] md:w-[720px]">
-      <div className="absolute left-[20px] top-1/2 flex h-[76px] w-[86px] -translate-y-1/2 items-center justify-center rounded-[12px] bg-pink-tint">
+    <article className="mx-auto flex w-full max-w-[640px] gap-4 overflow-hidden rounded-[12px] bg-white p-5 shadow-card sm:gap-5 sm:p-6 md:max-w-[560px] lg:relative lg:h-[200px] lg:w-[640px] lg:max-w-none lg:p-0">
+      <div className="flex h-[64px] w-[72px] shrink-0 items-center justify-center rounded-[12px] bg-pink-tint sm:h-[72px] sm:w-[82px] lg:absolute lg:left-[24px] lg:top-1/2 lg:-translate-y-1/2">
         <Image
           src={icon}
           alt=""
@@ -59,33 +59,35 @@ function FeatureCard({
         />
       </div>
 
-      <h3 className="font-display absolute left-[126px] top-[28px] max-w-[560px] text-[36px] leading-[1.23] text-navy">
-        {title}
-      </h3>
-      <p className="font-body absolute left-[126px] top-[138px] max-w-[560px] text-[22px] leading-[1.4] text-black">
-        {description}
-      </p>
+      <div className="min-w-0 flex-1 lg:contents">
+        <h3 className="font-display text-[clamp(1.125rem,4.2vw,1.625rem)] leading-[1.2] text-navy lg:absolute lg:left-[120px] lg:top-[32px] lg:max-w-[480px] lg:text-[26px]">
+          {title}
+        </h3>
+        <p className="font-body mt-2 text-[clamp(0.9375rem,2.8vw,1.125rem)] leading-[1.6] text-black/90 lg:absolute lg:left-[120px] lg:top-[96px] lg:mt-0 lg:max-w-[480px] lg:text-lg lg:leading-[1.6]">
+          {description}
+        </p>
+      </div>
     </article>
   );
 }
 
 export function WhyChooseUsSection() {
   return (
-    <section className="bg-white py-12 md:py-16 lg:py-20">
-      <div className="mx-auto w-full max-w-[1505px] px-4 sm:px-6 md:px-10">
+    <section className="bg-white py-12 md:py-14 lg:py-20">
+      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-6 md:px-10">
         <SectionHeading
           align="center"
-          className="mx-auto w-full max-w-[1596px] text-[clamp(1.25rem,3.5vw,2.625rem)] leading-[1.39] lg:whitespace-nowrap lg:text-[42px]"
+          className="mx-auto w-full max-w-[680px] text-[clamp(1.375rem,3vw,2.375rem)] md:max-w-[760px] lg:max-w-[1360px] lg:whitespace-nowrap lg:text-[38px]"
         >
           Why Connecticut Homeowners Choose Thru Clean CT
         </SectionHeading>
 
-        <div className="mt-10 grid grid-cols-1 justify-items-center gap-6 md:mt-12 md:grid-cols-2 md:gap-x-[65px] md:gap-y-[46px]">
+        <div className="mt-8 grid grid-cols-1 justify-items-stretch gap-5 sm:mt-10 sm:gap-6 md:mx-auto md:max-w-[560px] md:gap-y-7 lg:mt-14 lg:max-w-none lg:grid-cols-2 lg:justify-items-center lg:gap-x-[56px] lg:gap-y-[40px]">
           {features.slice(0, 4).map((feature) => (
             <FeatureCard key={feature.title} {...feature} />
           ))}
 
-          <div className="md:col-span-2 md:flex md:w-full md:justify-center">
+          <div className="lg:col-span-2 lg:flex lg:w-full lg:justify-center">
             <FeatureCard {...features[4]} />
           </div>
         </div>

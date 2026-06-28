@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { images } from "@/lib/assets";
+import { CONTACT_PATH } from "@/lib/constants/site";
 
 /** Marker centers on the SVG path (viewBox 1742.85 × 609.799), from Figma calibration */
 const steps = [
@@ -11,7 +12,7 @@ const steps = [
     y: 595.9,
     labelPlacement: "below" as const,
     labelWidth: 280,
-    labelAlign: "left" as const,
+    labelAlign: "center" as const,
   },
   {
     number: "02",
@@ -47,18 +48,18 @@ const steps = [
     y: 5.9,
     labelPlacement: "below" as const,
     labelWidth: 320,
-    labelAlign: "right" as const,
+    labelAlign: "center" as const,
   },
 ] as const;
 
 const VB_W = 1742.85;
 const VB_H = 609.799;
-const LABEL_GAP = 48;
+const LABEL_GAP = 26;
 
 function StepMarker({ number }: { number: string }) {
   return (
-    <div className="relative z-20 flex h-16 w-16 items-center justify-center rounded-[20px] bg-red-accent shadow-[0_4px_12px_rgba(196,38,19,0.25)]">
-      <span className="font-display text-[32px] leading-none text-white">
+    <div className="relative z-20 flex h-14 w-14 items-center justify-center rounded-[16px] bg-red-accent shadow-[0_4px_12px_rgba(196,38,19,0.25)] lg:h-[68px] lg:w-[68px]">
+      <span className="font-display text-2xl leading-none text-white lg:text-[28px]">
         {number}
       </span>
     </div>
@@ -90,7 +91,7 @@ function StepLabel({
 
   return (
     <p
-      className={`font-body absolute ${alignClass} text-[22px] leading-[1.4] text-[#505050] lg:text-[30px] xl:text-[35px]`}
+      className={`font-body absolute ${alignClass} text-base leading-[1.4] text-[#505050] lg:text-xl xl:text-2xl`}
       style={{ ...positionStyle, width, maxWidth: width }}
     >
       {text}
@@ -139,16 +140,16 @@ function ProcessStep({
 
 export function HowItWorksSection() {
   return (
-    <section className="bg-[#D9D9D933] py-12 md:py-14 lg:py-16">
-      <div className="mx-auto w-full max-w-[1920px] px-4 sm:px-6 md:px-10 lg:px-[95px]">
-        <h2 className="font-display text-[clamp(1.75rem,4vw,3.125rem)] leading-[1.39] text-navy lg:text-[50px]">
+    <section className="bg-[#D9D9D933] py-10 md:py-12 lg:py-12">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-6 md:px-10 lg:px-12">
+        <h2 className="font-display text-[clamp(1.875rem,3.6vw,2.75rem)] leading-[1.2] tracking-[-0.005em] text-navy lg:text-[44px]">
           HOW IT WORKS
           <span className="block">(Process = Trust)</span>
         </h2>
 
-        <div className="relative mx-auto mt-6 hidden overflow-visible px-6 pb-14 pt-6 md:mt-10 md:block md:px-10 lg:mt-12 lg:px-16 lg:pb-16 lg:pt-8">
+        <div className="relative mx-auto mt-4 hidden overflow-visible px-4 pb-8 pt-4 md:mt-6 md:block md:px-6 lg:mt-6 lg:px-8 lg:pb-8 lg:pt-6">
           <div
-            className="relative mx-auto w-full max-w-[1725px]"
+            className="relative mx-auto w-full max-w-[1200px]"
             style={{ aspectRatio: `${VB_W} / ${VB_H}` }}
           >
             <Image
@@ -174,14 +175,14 @@ export function HowItWorksSection() {
           </div>
         </div>
 
-        <ol className="mt-10 space-y-5 md:hidden">
+        <ol className="mt-8 space-y-4 md:hidden">
           {steps.map((step) => (
             <li
               key={step.number}
-              className="flex gap-4 rounded-[10px] bg-white/90 p-5 shadow-card"
+              className="flex gap-4 rounded-[10px] bg-white/90 p-4 shadow-card sm:p-5"
             >
               <StepMarker number={step.number} />
-              <p className="font-body self-center text-lg leading-[1.4] text-[#505050]">
+              <p className="font-body min-w-0 flex-1 self-center text-base leading-[1.5] text-[#505050] sm:text-lg">
                 {step.text}
               </p>
             </li>
@@ -189,10 +190,7 @@ export function HowItWorksSection() {
         </ol>
 
         <div className="mt-8 flex justify-center md:mt-10 lg:mt-12">
-          <Button
-            href="#contact"
-            className="font-display h-[72px] w-full max-w-[531px] rounded-[12px] bg-navy text-xl leading-[1.4] text-white lg:h-[103px] lg:text-[40px]"
-          >
+          <Button href={CONTACT_PATH} variant="primary-lg" className="w-full max-w-[420px]">
             GET A FREE QUOTE
           </Button>
         </div>

@@ -3,11 +3,73 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SERVICE_AREAS } from "@/lib/constants/site";
 import { images } from "@/lib/assets";
 
+function AreaList({ className }: { className?: string }) {
+  return (
+    <ul className={className}>
+      {SERVICE_AREAS.map((area) => (
+        <li key={area}>{area}</li>
+      ))}
+    </ul>
+  );
+}
+
+function AreaHeading({ className }: { className?: string }) {
+  return (
+    <SectionHeading className={className}>
+      Thru Clean CT provides professional exterior cleaning services throughout
+    </SectionHeading>
+  );
+}
+
 export function ServiceAreaSection() {
   return (
     <section className="relative mx-auto w-full max-w-[1920px] overflow-hidden">
-      {/* Figma node 42:6 — full-bleed map background, section height 900px (was 1033) */}
-      <div className="relative h-[560px] sm:h-[700px] lg:h-[900px]">
+      {/* Mobile — stacked card over map */}
+      <div className="relative h-[560px] sm:h-[620px] md:hidden">
+        <div className="absolute inset-0 bg-cream" aria-hidden>
+          <div className="absolute inset-0 overflow-hidden opacity-80">
+            <Image
+              src={images.serviceAreaBg}
+              alt=""
+              fill
+              className="object-cover object-center"
+              sizes="100vw"
+              priority={false}
+            />
+          </div>
+        </div>
+
+        <div className="relative z-10 h-full">
+          <div className="mx-5 mt-5 rounded-[20px] bg-white p-6 sm:mx-6 sm:mt-6 sm:rounded-[24px] sm:p-8">
+            <AreaHeading className="max-w-[926px] text-[clamp(1.375rem,4vw,2rem)]" />
+            <AreaList className="font-body mt-5 space-y-0.5 text-base leading-[1.56] text-black sm:mt-6 sm:text-lg" />
+          </div>
+        </div>
+      </div>
+
+      {/* Tablet — full map visible, card anchored bottom-left */}
+      <div className="relative hidden h-[680px] md:block lg:hidden">
+        <div className="absolute inset-0 bg-cream" aria-hidden>
+          <Image
+            src={images.serviceAreaBg}
+            alt=""
+            fill
+            className="object-cover object-[center_40%]"
+            sizes="100vw"
+            priority={false}
+          />
+        </div>
+
+        <div className="relative z-10 flex h-full items-end px-8 pb-10">
+          <div className="w-full max-w-[480px] rounded-[24px] bg-white p-8 shadow-[0_8px_32px_rgba(0,0,0,0.08)]">
+            <AreaHeading className="text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.22]" />
+            <AreaList className="font-body mt-5 space-y-1 text-lg leading-[1.5] text-black/90" />
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop — unchanged Figma layout */}
+      <div className="relative hidden h-[720px] lg:block">
         <div className="absolute inset-0 bg-cream" aria-hidden>
           <div className="absolute inset-0 overflow-hidden opacity-80">
             <Image
@@ -21,39 +83,14 @@ export function ServiceAreaSection() {
           </div>
         </div>
 
-        {/* Figma node 42:7 — white card overlay on left (not a second map column) */}
         <div
-          className="absolute left-4 top-5 hidden rounded-[24px] bg-white sm:left-6 sm:top-6 lg:block lg:left-[72px] lg:top-[64px] lg:h-[768px] lg:w-[1029px]"
+          className="absolute left-[72px] top-[80px] h-[580px] w-[940px] rounded-[24px] bg-white"
           aria-hidden
         />
 
-        {/* Text — Figma nodes 39:4 + 5:630, scaled to 900px section height */}
         <div className="relative z-10 h-full">
-          {/* Mobile / tablet: card wraps text */}
-          <div className="mx-4 mt-5 rounded-[24px] bg-white p-6 sm:mx-6 sm:p-8 lg:hidden">
-            <SectionHeading className="max-w-[926px] text-[clamp(1.5rem,4vw,3.125rem)]">
-              Thru Clean CT provides professional exterior cleaning services
-              throughout
-            </SectionHeading>
-            <ul className="font-body mt-6 space-y-0 text-lg leading-[1.56] text-black md:text-2xl">
-              {SERVICE_AREAS.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Desktop — absolute positions from Figma, proportionally adjusted for 900px */}
-          <div className="hidden lg:contents">
-            <SectionHeading className="absolute left-[136px] top-[112px] max-w-[926px] text-[50px] leading-[1.39]">
-              Thru Clean CT provides professional exterior cleaning services
-              throughout
-            </SectionHeading>
-            <ul className="font-body absolute left-[136px] top-[329px] max-w-[926px] text-[35px] leading-[1.56] text-black">
-              {SERVICE_AREAS.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          </div>
+          <AreaHeading className="absolute left-[124px] top-[124px] max-w-[800px] text-[44px] leading-[1.2]" />
+          <AreaList className="font-body absolute left-[124px] top-[300px] max-w-[800px] space-y-1 text-[1.375rem] leading-[1.5] text-black/90" />
         </div>
       </div>
     </section>

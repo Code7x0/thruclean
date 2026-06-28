@@ -34,12 +34,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: #ffffff;
   color: #000000;
   font-family: Georgia, "Times New Roman", serif;
+  overflow-x: clip;
 }
 
 .font-display {
@@ -56,4 +58,8 @@ body {
 
 .shadow-card {
   box-shadow: var(--shadow-card);
+}
+
+.shadow-card-elevated {
+  box-shadow: var(--shadow-card-elevated);
 }

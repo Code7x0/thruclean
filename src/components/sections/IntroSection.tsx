@@ -4,14 +4,13 @@ import { images } from "@/lib/assets";
 
 export function IntroSection() {
   return (
-    <section id="about" className="overflow-hidden bg-white pb-12 lg:pb-0">
-      <div className="mx-auto flex max-w-[1920px] flex-col lg:flex-row lg:items-start">
-        {/* Text — Figma: x=63, heading w=1018, body w=877, quote w=941 */}
-        <div className="w-full shrink-0 px-4 sm:px-6 md:px-10 lg:max-w-[1018px] lg:pl-[63px] lg:pr-0">
-          <SectionHeading className="max-w-[1018px] pt-0 text-[clamp(1.75rem,3.5vw,3.125rem)] lg:pt-[49px] lg:text-[50px]">
+    <section id="about" className="overflow-hidden bg-white pt-6 pb-12 lg:pt-8 lg:pb-14">
+      <div className="mx-auto flex max-w-[1920px] flex-col lg:flex-row lg:items-center lg:gap-10 xl:gap-25">
+        <div className="w-full px-5 sm:px-6 md:px-10 lg:flex-1 lg:max-w-[900px] lg:pl-[90px] lg:pr-0 ">
+          <SectionHeading className="max-w-[780px]">
             Connecticut Homes Shine Brightest When They&apos;re Well Cared For
           </SectionHeading>
-          <div className="font-body mt-6 max-w-[877px] space-y-4 text-base leading-[1.4] text-black md:text-lg lg:mt-[52px] lg:text-[35px]">
+          <div className="font-body mt-5 max-w-[780px] space-y-4 text-[0.9375rem] leading-[1.6] text-black/90 sm:mt-6 sm:text-base sm:leading-[1.6] md:text-lg lg:mt-8 lg:text-xl lg:leading-[1.7]">
             <p>
               Homes in Connecticut are constantly exposed to moisture, pollen,
               and seasonal buildup. Over time, this leads to algae on siding,
@@ -24,25 +23,21 @@ export function IntroSection() {
               seals.
             </p>
           </div>
-          <p className="font-body mt-8 max-w-[941px] text-base font-bold leading-[1.4] text-black md:text-lg lg:mt-[40px] lg:text-[35px]">
+          <p className="font-body mt-6 max-w-[780px] text-base font-semibold leading-[1.6] text-black md:text-lg lg:mt-7 lg:text-2xl lg:leading-[1.5]">
             That&apos;s why we take a different approach, using the right method
             for every surface, not just more pressure.
           </p>
         </div>
 
-        {/* Image — Figma node 42:9: 813×929 at x=1116, flush right edge */}
-        <div className="relative mt-8 h-[400px] w-full sm:h-[520px] lg:mt-0 lg:ml-auto lg:h-[929px] lg:w-[813px] lg:shrink-0">
-          <div className="absolute inset-0 bg-[#d9d9d9]" aria-hidden />
-          <div className="absolute inset-0 overflow-hidden">
-            <Image
-              src={images.introCleaner}
-              alt="Professional cleaning a home exterior with specialized equipment"
-              width={813}
-              height={929}
-              className="absolute h-full max-w-none top-[0.05%] w-[228.54%] -left-[104.56%]"
-              sizes="813px"
-            />
-          </div>
+        {/* Image — Figma node 42:9: 813×929, flush right */}
+        <div className="relative mt-8 h-[min(420px,55vh)] w-full overflow-hidden bg-[#d9d9d9] sm:h-[min(540px,60vh)] lg:mt-0 lg:h-[800px] lg:w-[45%] lg:max-w-[800px] lg:shrink-0">
+          <Image
+            src={images.introCleaner}
+            alt="Professional cleaning a home exterior with specialized equipment"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 813px"
+          />
         </div>
       </div>
     </section>

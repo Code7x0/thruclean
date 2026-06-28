@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { images } from "@/lib/assets";
 import { cn } from "@/lib/utils";
 
 const testimonials = [
@@ -26,92 +24,106 @@ const testimonials = [
 ] as const;
 
 export function TestimonialsSection() {
-  const [active, setActive] = useState(0);
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [activePage, setActivePage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
 
-  const prev = () =>
-    setActive((current) =>
-      current === 0 ? testimonials.length - 1 : current - 1,
-    );
-  const next = () =>
-    setActive((current) =>
-      current === testimonials.length - 1 ? 0 : current + 1,
-    );
+  const measure = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const first = track.firstElementChild as HTMLElement | null;
+    const step = first?.offsetWidth ?? track.clientWidth;
+    const perView = Math.max(1, Math.round(track.clientWidth / step));
+    const pages = Math.max(1, testimonials.length - perView + 1);
+    setPageCount(pages);
+    setActivePage(Math.min(Math.round(track.scrollLeft / step), pages - 1));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  const scrollToPage = (page: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const first = track.firstElementChild as HTMLElement | null;
+    const step = first?.offsetWidth ?? track.clientWidth;
+    const clamped = Math.max(0, Math.min(page, pageCount - 1));
+    track.scrollTo({ left: clamped * step, behavior: "smooth" });
+    setActivePage(clamped);
+  };
 
   return (
-    <section className="bg-red-tint py-12 md:py-16 lg:py-24">
+    <section className="bg-white py-12 md:py-16 lg:py-20">
       <Container>
-        <SectionHeading align="center" className="mx-auto max-w-5xl">
+        <SectionHeading align="center" className="mx-auto max-w-4xl">
           What Our Customers Say
         </SectionHeading>
 
-        <div className="relative mt-10">
-          <div className="grid gap-6 xl:grid-cols-3 xl:gap-8">
-            {testimonials.map((item, index) => (
-              <article
+        <div className="relative mt-10 min-w-0 overflow-hidden lg:mt-14">
+          <ul
+            ref={trackRef}
+            onScroll={measure}
+            className="flex w-full max-w-full snap-x snap-mandatory items-stretch gap-x-6 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-x-8 xl:grid xl:grid-cols-3 xl:gap-x-10 xl:overflow-visible [&::-webkit-scrollbar]:hidden"
+          >
+            {testimonials.map((item) => (
+              <li
                 key={item.author}
-                className={cn(
-                  "relative rounded-2xl bg-white/80 p-6 md:p-8",
-                  index !== active && "hidden xl:block",
-                  index === active && "block",
-                )}
+                className="w-[88%] shrink-0 snap-start sm:w-[70%] md:w-[calc((100%-2rem)/2)] xl:w-auto"
               >
-                <div className="relative mb-4 h-[120px] w-full max-w-[320px]">
-                  <Image
-                    src={images.quoteBracket}
-                    alt=""
-                    aria-hidden
-                    fill
-                    className="object-contain object-left"
-                  />
-                </div>
-                <blockquote className="font-body text-base leading-[1.4] text-black md:text-xl lg:text-[1.875rem]">
-                  {item.quote}
-                </blockquote>
-                <div className="relative mt-6 h-px w-full max-w-[320px]">
-                  <Image
-                    src={images.quoteLine}
-                    alt=""
-                    aria-hidden
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <cite className="font-body mt-4 block text-lg font-bold not-italic text-black md:text-2xl lg:text-[2.5rem]">
-                  {item.author}
-                </cite>
-              </article>
+                <article className="flex h-full flex-col">
+                  <div className="relative flex min-h-[240px] flex-1 flex-col px-8 pb-16 pt-9 md:px-10 md:pt-10 lg:px-12 lg:pb-[72px]">
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 782 354.613"
+                      preserveAspectRatio="none"
+                      className="absolute inset-0 h-full w-full [filter:drop-shadow(0_3px_8px_rgba(12,45,106,0.10))]"
+                    >
+                      <path
+                        d="M781.5 0.5H0.5V305.5H319L390 354L456 305.5H781.5V0.5Z"
+                        fill="white"
+                        stroke="#111111"
+                        strokeWidth={1}
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-0 top-0 h-[3px] bg-[#111111]"
+                    />
+                    <blockquote className="font-body relative text-base leading-[1.6] text-black/90 md:text-lg lg:text-xl lg:leading-[1.6]">
+                      {item.quote}
+                    </blockquote>
+                  </div>
+                  <cite className="font-body mt-6 block min-h-[3rem] pl-2 text-lg font-bold not-italic leading-[1.2] text-navy md:min-h-[3.5rem] md:text-xl lg:text-[22px]">
+                    {item.author}
+                  </cite>
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          <div className="mt-6 flex items-center justify-center gap-4 xl:hidden">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous testimonial"
-              className="rounded-full border border-navy/20 px-4 py-2 text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-            >
-              ←
-            </button>
-            <div className="flex gap-2" aria-hidden>
-              {testimonials.map((_, index) => (
-                <span
-                  key={index}
+          {pageCount > 1 && (
+            <div className="mt-8 flex items-center justify-center gap-2.5 xl:hidden">
+              {Array.from({ length: pageCount }).map((_, page) => (
+                <button
+                  key={page}
+                  type="button"
+                  aria-label={`Go to testimonial ${page + 1}`}
+                  aria-current={page === activePage}
+                  onClick={() => scrollToPage(page)}
                   className={cn(
-                    "h-2 w-2 rounded-full",
-                    index === active ? "bg-navy" : "bg-navy/25",
+                    "h-2.5 min-h-[10px] min-w-[10px] rounded-full transition-all",
+                    page === activePage
+                      ? "w-7 bg-navy"
+                      : "w-2.5 bg-navy/25 hover:bg-navy/40",
                   )}
                 />
               ))}
             </div>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next testimonial"
-              className="rounded-full border border-navy/20 px-4 py-2 text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy"
-            >
-              →
-            </button>
-          </div>
+          )}
         </div>
       </Container>
     </section>
