@@ -18,23 +18,23 @@ export function ServiceWhyChoose({ config }: { config: ServicePageConfig }) {
               ))}
             </div>
           </div>
-          <div className="flex min-h-[280px] flex-col self-stretch sm:min-h-[360px] sm:flex-row sm:gap-0 lg:min-h-0">
-            <div className="relative hidden aspect-[4/3] w-full sm:block sm:aspect-auto sm:min-h-[320px] sm:flex-1 lg:basis-[426px] lg:grow">
+          <div className="flex w-full flex-row gap-0 self-stretch sm:min-h-[360px] lg:min-h-0">
+            <div className="relative aspect-[437/748] w-1/2 sm:aspect-auto sm:min-h-[320px] sm:flex-1 lg:basis-[426px] lg:grow">
               <Image
                 src={config.images.why1}
                 alt={config.whyChoose.imageAlts[0]}
                 fill
                 className="object-cover object-center"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 430px"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 430px"
               />
             </div>
-            <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:min-h-[320px] sm:flex-1 sm:-ml-px lg:basis-[432px] lg:grow">
+            <div className="relative aspect-[437/747] w-1/2 sm:aspect-auto sm:min-h-[320px] sm:flex-1 sm:-ml-px lg:basis-[432px] lg:grow">
               <Image
                 src={config.images.why2}
                 alt={config.whyChoose.imageAlts[1]}
                 fill
-                className="object-cover object-[85%_center]"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 430px"
+                className="object-cover object-center sm:object-[85%_center]"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 430px"
               />
             </div>
           </div>
