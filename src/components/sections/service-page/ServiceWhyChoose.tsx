@@ -18,8 +18,8 @@ export function ServiceWhyChoose({ config }: { config: ServicePageConfig }) {
               ))}
             </div>
           </div>
-          <div className="flex min-h-[280px] flex-col gap-4 self-stretch sm:min-h-[360px] sm:flex-row sm:gap-0 lg:min-h-0">
-            <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:min-h-[320px] sm:flex-1 lg:basis-[426px] lg:grow">
+          <div className="flex min-h-[280px] flex-col self-stretch sm:min-h-[360px] sm:flex-row sm:gap-0 lg:min-h-0">
+            <div className="relative hidden aspect-[4/3] w-full sm:block sm:aspect-auto sm:min-h-[320px] sm:flex-1 lg:basis-[426px] lg:grow">
               <Image
                 src={config.images.why1}
                 alt={config.whyChoose.imageAlts[0]}

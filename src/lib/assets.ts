@@ -108,8 +108,8 @@ export const contactImages = {
 export const solarPanelCleaningImages = {
   hero: "/images/solar-panel-cleaning/hero.jpg",
   intro: "/images/solar-panel-cleaning/intro.jpg",
-  why1: "/images/solar-panel-cleaning/why-1.jpg",
-  why2: "/images/solar-panel-cleaning/why-2.jpg",
+  why1: "/images/solar-panel-cleaning/why-1.png",
+  why2: "/images/solar-panel-cleaning/why-2.png",
   process: [
     "/images/solar-panel-cleaning/process-01.jpg",
     "/images/solar-panel-cleaning/process-02.jpg",

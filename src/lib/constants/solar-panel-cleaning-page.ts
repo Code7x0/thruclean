@@ -102,8 +102,8 @@ export const SOLAR_PANEL_CLEANING_PAGE: ServicePageConfig = {
       "From reliable scheduling and careful handling to spotless results and professional care, every part of our process is designed to help Connecticut homeowners get more from their solar systems.",
     ],
     imageAlts: [
-      "Before and after professional solar panel cleaning results",
-      "Clean solar panels producing energy on a Connecticut home",
+      "Dirty solar panels before professional cleaning",
+      "Clean solar panels after professional cleaning",
     ],
   },
   typesSection: {
