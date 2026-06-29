@@ -34,16 +34,28 @@ export function ServiceFAQ({ config }: { config: ServicePageConfig }) {
                   </span>
                   <span aria-hidden className="relative mt-2 flex h-6 w-6 shrink-0 items-center justify-center md:h-7 md:w-7 lg:h-8 lg:w-8">
                     <span className="absolute h-[3px] w-full rounded-full bg-navy" />
-                    <span className={cn("absolute h-full w-[3px] rounded-full bg-navy transition-transform duration-300 ease-out", isOpen && "scale-y-0")} />
+                    <span
+                      className={cn(
+                        "absolute h-full w-[3px] rounded-full bg-navy transition-transform duration-300 ease-out",
+                        isOpen && "scale-y-0",
+                      )}
+                    />
                   </span>
                 </button>
-                {isOpen && (
-                  <div id={`faq-panel-${index}`} role="region" aria-labelledby={`faq-trigger-${index}`} className="px-5 pb-5 sm:px-6 sm:pb-6 md:px-10 md:pb-7 lg:px-12 lg:pb-8">
-                    <p className="font-body text-[0.9375rem] leading-relaxed text-[#515152] sm:text-base sm:leading-[1.7] md:text-lg lg:text-xl lg:leading-[1.65]">
-                      {item.answer}
-                    </p>
+                <div
+                  id={`faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-trigger-${index}`}
+                  className={cn("motion-accordion-panel", isOpen && "is-open")}
+                >
+                  <div>
+                    <div className="px-5 pb-5 sm:px-6 sm:pb-6 md:px-10 md:pb-7 lg:px-12 lg:pb-8">
+                      <p className="font-body text-[0.9375rem] leading-relaxed text-[#515152] sm:text-base sm:leading-[1.7] md:text-lg lg:text-xl lg:leading-[1.65]">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

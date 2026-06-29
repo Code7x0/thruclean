@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo_Black } from "next/font/google";
+import { MotionShell } from "@/components/motion/MotionShell";
 import "./globals.css";
 
 const archivo = Archivo_Black({
@@ -22,7 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${archivo.variable} h-full`}>
-      <body className="min-h-full flex flex-col antialiased">{children}</body>
+      <body className="min-h-full flex flex-col antialiased">
+        <MotionShell>{children}</MotionShell>
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,22 +11,41 @@ import { cn } from "@/lib/utils";
 
 function isNavActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
-  // In-page anchor links (e.g. "/#about") are not page-level active states.
   if (href.startsWith("/#")) return false;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
-    <header className="relative z-50 border-b border-black/5 bg-white">
-      <div className="mx-auto max-w-[1920px] px-5 sm:px-6 md:px-10 lg:px-[63px]">
+    <header
+      className={cn(
+        "motion-header sticky top-0 z-50 bg-white",
+        scrolled && "is-scrolled",
+      )}
+    >
+      <div className="mx-auto max-w-[1920px] border-b border-black/5 px-5 sm:px-6 md:px-10 lg:px-[63px]">
         <div className="flex h-[52px] items-center sm:h-[68px]">
           <Link
             href="/"
-            className="relative -ml-2 block h-[64px] w-[150px] shrink-0 sm:h-[112px] sm:w-[210px] lg:-ml-4"
+            className="relative -ml-2 block h-[64px] w-[150px] shrink-0 transition-transform duration-200 ease-out hover:scale-[1.02] sm:h-[112px] sm:w-[210px] lg:-ml-4"
           >
             <Image
               src={images.logoColor}
@@ -49,10 +68,11 @@ export function SiteHeader() {
                   key={link.label}
                   href={link.href}
                   className={cn(
-                    "font-body whitespace-nowrap text-base transition-colors hover:text-navy/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy md:text-xl lg:text-2xl xl:text-[1.625rem]",
+                    "motion-nav-link font-body whitespace-nowrap text-base md:text-xl lg:text-2xl xl:text-[1.625rem]",
                     isNavActive(pathname, link.href)
-                      ? "font-bold text-black"
-                      : "text-black",
+                      ? "is-active font-bold text-black"
+                      : "text-black hover:text-navy/70",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy",
                   )}
                 >
                   {link.label}
@@ -63,7 +83,10 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy transition-colors hover:bg-navy/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:hidden"
+            className={cn(
+              "motion-menu-toggle ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg text-navy outline-none transition-colors hover:bg-navy/5 focus:outline-none active:outline-none sm:hidden",
+              open && "is-open",
+            )}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -94,21 +117,19 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         className={cn(
-          "max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-black/5 bg-white sm:hidden",
-          open ? "block" : "hidden",
+          "motion-mobile-menu block max-h-[calc(100dvh-7rem)] overflow-y-auto border-0 bg-navy text-white sm:hidden",
+          open && "is-open",
         )}
+        aria-hidden={!open}
       >
         <div className="flex flex-col gap-1 px-5 py-5">
-          {NAV_LINKS.map((link) =>
+          {NAV_LINKS.map((link, index) =>
             "hasDropdown" in link && link.hasDropdown ? (
-              <div key={link.label} className="px-3 py-2">
-                <p className="font-body mb-2 text-sm font-bold uppercase tracking-wide text-navy/60">
+              <div key={link.label} className="motion-mobile-menu-item px-3 py-2" style={{ transitionDelay: `${60 + index * 60}ms` }}>
+                <p className="font-body mb-2 text-sm font-bold uppercase tracking-wide text-white/70">
                   Services
                 </p>
-                <ServicesDropdown
-                  variant="mobile"
-                  onNavigate={() => setOpen(false)}
-                />
+                <ServicesDropdown variant="mobile" onNavigate={() => setOpen(false)} />
               </div>
             ) : (
               <Link
@@ -116,9 +137,10 @@ export function SiteHeader() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "font-body rounded-lg px-3 py-3.5 text-lg transition-colors hover:bg-navy/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy",
+                  "motion-mobile-menu-item font-body rounded-lg px-3 py-3.5 text-lg text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white",
                   isNavActive(pathname, link.href) ? "font-bold" : "",
                 )}
+                style={{ transitionDelay: `${60 + index * 60}ms` }}
               >
                 {link.label}
               </Link>

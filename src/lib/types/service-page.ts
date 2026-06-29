@@ -84,3 +84,7 @@ export type ServicePageConfig = {
   };
   images: ServicePageImages;
 };
+
+export type WhyChooseSectionConfig = Pick<ServicePageConfig, "whyChoose"> & {
+  images: Pick<ServicePageConfig["images"], "why1" | "why2">;
+};

@@ -64,7 +64,7 @@ export function BeforeAfterCarousel() {
         aria-label="Previous transformation"
         onClick={() => scrollToPage(active - 1)}
         disabled={active === 0}
-        className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-0 lg:h-11 lg:w-11"
+        className="motion-btn absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur disabled:cursor-not-allowed disabled:opacity-0 lg:h-11 lg:w-11"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
           <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -75,7 +75,7 @@ export function BeforeAfterCarousel() {
         aria-label="Next transformation"
         onClick={() => scrollToPage(active + 1)}
         disabled={active >= PAIRS.length - 1}
-        className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-0 lg:h-11 lg:w-11"
+        className="motion-btn absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg backdrop-blur disabled:cursor-not-allowed disabled:opacity-0 lg:h-11 lg:w-11"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
           <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -93,24 +93,24 @@ export function BeforeAfterCarousel() {
             className="w-full shrink-0 snap-start"
           >
             <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-              <figure className="relative aspect-[4/5] overflow-hidden bg-[#d9d9d9] shadow-sm">
+              <figure className="motion-image-zoom relative aspect-[4/5] overflow-hidden bg-[#d9d9d9] shadow-sm">
                 <Image
                   src={pair.before}
                   alt={pair.beforeAlt}
                   fill
-                  className="object-cover"
+                  className="motion-image-target object-cover"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
                 <figcaption className="font-display absolute left-3 top-3 rounded bg-navy px-3 py-1 text-sm text-white md:text-base">
                   Before
                 </figcaption>
               </figure>
-              <figure className="relative aspect-[4/5] overflow-hidden bg-[#d9d9d9] shadow-sm">
+              <figure className="motion-image-zoom relative aspect-[4/5] overflow-hidden bg-[#d9d9d9] shadow-sm">
                 <Image
                   src={pair.after}
                   alt={pair.afterAlt}
                   fill
-                  className="object-cover"
+                  className="motion-image-target object-cover"
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
                 <figcaption className="font-display absolute left-3 top-3 rounded bg-navy px-3 py-1 text-sm text-white md:text-base">

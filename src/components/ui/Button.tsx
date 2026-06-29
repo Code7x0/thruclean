@@ -16,7 +16,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const baseClass =
-  "font-display inline-flex items-center justify-center rounded-xl text-center leading-[1.4] transition-all duration-200 hover:brightness-110 hover:shadow-lg active:scale-[0.98] active:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-80";
+  "motion-btn font-display inline-flex items-center justify-center rounded-xl text-center leading-[1.4] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:pointer-events-none disabled:opacity-80";
 
 export function buttonClassName(variant: ButtonVariant = "primary-sm", className?: string) {
   return cn(baseClass, variants[variant], className);

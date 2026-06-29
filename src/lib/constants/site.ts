@@ -2,8 +2,8 @@ export const SITE = {
   name: "Thru Clean CT",
   phone: "860-707-7016",
   phoneHref: "tel:8607077016",
-  email: "email@gmail.com",
-  emailHref: "mailto:email@gmail.com",
+  email: "thrucleanct@gmail.com",
+  emailHref: "mailto:thrucleanct@gmail.com",
   address: "68 englewood av waterbury ct 06705",
   addressMapQuery: "68+Englewood+Ave,+Waterbury,+CT+06705",
   mapEmbedSrc:

@@ -49,7 +49,7 @@ export function ServiceTypesCarousel({ config }: { config: ServicePageConfig }) 
             aria-label="Previous service types"
             onClick={() => scrollToPage(activePage - 1)}
             disabled={activePage === 0}
-            className="absolute left-2 top-[28%] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30 lg:h-12 lg:w-12 lg:-left-2 lg:-translate-x-1/2 lg:bg-navy xl:-left-4"
+            className="motion-btn absolute left-2 top-[28%] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-30 lg:h-12 lg:w-12 lg:-left-2 lg:-translate-x-1/2 lg:bg-navy xl:-left-4"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -60,7 +60,7 @@ export function ServiceTypesCarousel({ config }: { config: ServicePageConfig }) 
             aria-label="Next service types"
             onClick={() => scrollToPage(activePage + 1)}
             disabled={activePage >= pageCount - 1}
-            className="absolute right-2 top-[28%] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg transition-all hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30 lg:h-12 lg:w-12 lg:-right-2 lg:translate-x-1/2 lg:bg-navy xl:-right-4"
+            className="motion-btn absolute right-2 top-[28%] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-navy/90 text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-30 lg:h-12 lg:w-12 lg:-right-2 lg:translate-x-1/2 lg:bg-navy xl:-right-4"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -75,15 +75,16 @@ export function ServiceTypesCarousel({ config }: { config: ServicePageConfig }) 
             {config.typesSection.items.map((item) => (
               <li
                 key={item.title}
+                data-reveal-child
                 className="w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
               >
-                <article className="flex h-full flex-col overflow-hidden bg-red-tint">
-                  <div className="relative aspect-[554/382] w-full overflow-hidden bg-[#d9d9d9]">
+                <article className="motion-card flex h-full flex-col overflow-hidden bg-red-tint">
+                  <div className="motion-image-zoom relative aspect-[554/382] w-full overflow-hidden bg-[#d9d9d9]">
                     <Image
                       src={config.images.typeCards[item.imageKey]!}
                       alt={item.title}
                       fill
-                      className="object-cover"
+                      className="motion-image-target object-cover"
                       sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>

@@ -71,6 +71,7 @@ export function TestimonialsSection() {
             {testimonials.map((item) => (
               <li
                 key={item.author}
+                data-reveal-child
                 className="w-[88%] shrink-0 snap-start sm:w-[70%] md:w-[calc((100%-2rem)/2)] xl:w-auto"
               >
                 <article className="flex h-full flex-col">

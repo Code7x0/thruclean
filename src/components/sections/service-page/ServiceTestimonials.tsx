@@ -52,7 +52,7 @@ export function ServiceTestimonials({ config }: { config: ServicePageConfig }) {
             className="flex w-full max-w-full snap-x snap-mandatory items-stretch gap-x-6 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:gap-x-8 xl:grid xl:grid-cols-3 xl:gap-x-10 xl:overflow-visible [&::-webkit-scrollbar]:hidden"
           >
             {config.testimonials.items.map((item) => (
-              <li key={item.author} className="w-[88%] shrink-0 snap-start sm:w-[70%] md:w-[calc((100%-2rem)/2)] xl:w-auto">
+              <li key={item.author} data-reveal-child className="w-[88%] shrink-0 snap-start sm:w-[70%] md:w-[calc((100%-2rem)/2)] xl:w-auto">
                 <article className="flex h-full flex-col">
                   <div className="relative flex min-h-[240px] flex-1 flex-col px-8 pb-16 pt-9 md:px-10 md:pt-10 lg:px-12 lg:pb-[72px]">
                     <svg aria-hidden viewBox="0 0 782 354.613" preserveAspectRatio="none" className="absolute inset-0 h-full w-full [filter:drop-shadow(0_3px_8px_rgba(12,45,106,0.10))]">

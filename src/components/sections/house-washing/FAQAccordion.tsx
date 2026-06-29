@@ -50,18 +50,20 @@ export function FAQAccordion() {
                     />
                   </span>
                 </button>
-                {isOpen && (
-                  <div
-                    id={`faq-panel-${index}`}
-                    role="region"
-                    aria-labelledby={`faq-trigger-${index}`}
-                    className="px-5 pb-5 sm:px-6 sm:pb-6 md:px-10 md:pb-7 lg:px-12 lg:pb-8"
-                  >
-                    <p className="font-body text-[0.9375rem] leading-relaxed text-[#515152] sm:text-base sm:leading-[1.7] md:text-lg lg:text-xl lg:leading-[1.65]">
-                      {item.answer}
-                    </p>
+                <div
+                  id={`faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-trigger-${index}`}
+                  className={cn("motion-accordion-panel", isOpen && "is-open")}
+                >
+                  <div>
+                    <div className="px-5 pb-5 sm:px-6 sm:pb-6 md:px-10 md:pb-7 lg:px-12 lg:pb-8">
+                      <p className="font-body text-[0.9375rem] leading-relaxed text-[#515152] sm:text-base sm:leading-[1.7] md:text-lg lg:text-xl lg:leading-[1.65]">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

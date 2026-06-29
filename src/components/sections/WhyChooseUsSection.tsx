@@ -47,8 +47,8 @@ function FeatureCard({
   iconSize,
 }: (typeof features)[number]) {
   return (
-    <article className="mx-auto flex w-full max-w-[640px] gap-4 overflow-hidden rounded-[12px] bg-white p-5 shadow-card sm:gap-5 sm:p-6 md:max-w-[560px] lg:relative lg:h-[200px] lg:w-[640px] lg:max-w-none lg:p-0">
-      <div className="flex h-[64px] w-[72px] shrink-0 items-center justify-center rounded-[12px] bg-pink-tint sm:h-[72px] sm:w-[82px] lg:absolute lg:left-[24px] lg:top-1/2 lg:-translate-y-1/2">
+    <article className="motion-card mx-auto flex w-full max-w-[640px] gap-4 overflow-hidden rounded-[12px] bg-white p-5 shadow-card sm:gap-5 sm:p-6 md:max-w-[560px] lg:relative lg:h-[200px] lg:w-[640px] lg:max-w-none lg:p-0">
+      <div className="motion-icon flex h-[64px] w-[72px] shrink-0 items-center justify-center rounded-[12px] bg-pink-tint sm:h-[72px] sm:w-[82px] lg:absolute lg:left-[24px] lg:top-1/2 lg:-translate-y-1/2">
         <Image
           src={icon}
           alt=""
@@ -84,10 +84,12 @@ export function WhyChooseUsSection() {
 
         <div className="mt-8 grid grid-cols-1 justify-items-stretch gap-5 sm:mt-10 sm:gap-6 md:mx-auto md:max-w-[560px] md:gap-y-7 lg:mt-14 lg:max-w-none lg:grid-cols-2 lg:justify-items-center lg:gap-x-[56px] lg:gap-y-[40px]">
           {features.slice(0, 4).map((feature) => (
-            <FeatureCard key={feature.title} {...feature} />
+            <div key={feature.title} data-reveal-child>
+              <FeatureCard {...feature} />
+            </div>
           ))}
 
-          <div className="lg:col-span-2 lg:flex lg:w-full lg:justify-center">
+          <div className="lg:col-span-2 lg:flex lg:w-full lg:justify-center" data-reveal-child>
             <FeatureCard {...features[4]} />
           </div>
         </div>

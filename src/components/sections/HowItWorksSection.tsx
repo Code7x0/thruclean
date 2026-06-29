@@ -58,7 +58,7 @@ const LABEL_GAP = 26;
 
 function StepMarker({ number }: { number: string }) {
   return (
-    <div className="relative z-20 flex h-14 w-14 items-center justify-center rounded-[16px] bg-red-accent shadow-[0_4px_12px_rgba(196,38,19,0.25)] lg:h-[68px] lg:w-[68px]">
+    <div className="relative z-20 flex h-14 w-14 items-center justify-center rounded-[16px] bg-red-accent shadow-[0_4px_12px_rgba(196,38,19,0.25)] motion-icon lg:h-[68px] lg:w-[68px]">
       <span className="font-display text-2xl leading-none text-white lg:text-[28px]">
         {number}
       </span>
@@ -179,7 +179,8 @@ export function HowItWorksSection() {
           {steps.map((step) => (
             <li
               key={step.number}
-              className="flex gap-4 rounded-[10px] bg-white/90 p-4 shadow-card sm:p-5"
+              data-reveal-child
+              className="motion-card flex gap-4 rounded-[10px] bg-white/90 p-4 shadow-card sm:p-5"
             >
               <StepMarker number={step.number} />
               <p className="font-body min-w-0 flex-1 self-center text-base leading-[1.5] text-[#505050] sm:text-lg">

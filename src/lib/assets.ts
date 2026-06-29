@@ -69,8 +69,8 @@ export const houseWashingImages = {
 export const windowCleaningImages = {
   hero: "/images/window-cleaning/hero.jpg",
   intro: "/images/window-cleaning/intro.jpg",
-  why1: "/images/window-cleaning/why-1.jpg",
-  why2: "/images/window-cleaning/why-2.jpg",
+  why1: "/images/window-cleaning/why-1.png",
+  why2: "/images/window-cleaning/why-2.png",
   process: [
     "/images/window-cleaning/process-01.jpg",
     "/images/window-cleaning/process-02.jpg",

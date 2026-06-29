@@ -7,8 +7,8 @@ import { CONTACT_PATH } from "@/lib/constants/site";
 
 function ProcessCard({ step, image }: { step: ServiceProcessStep; image: string }) {
   return (
-    <article className="relative flex h-full w-full flex-col overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.22)] md:min-h-[400px] lg:min-h-[440px]">
-      <Image src={image} alt="" fill className="object-cover" sizes="562px" />
+    <article className="motion-card relative flex h-full w-full flex-col overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.22)] md:min-h-[400px] lg:min-h-[440px]">
+      <Image src={image} alt="" fill className="motion-image-target object-cover" sizes="562px" />
       <div className="absolute inset-0 bg-black/45" aria-hidden />
       <div className="relative flex h-full flex-col p-6 sm:p-7 md:p-8">
         <div className="flex h-[66px] w-[70px] shrink-0 items-center justify-center bg-red-accent sm:h-[72px] sm:w-[78px] md:h-[80px] md:w-[86px]">
@@ -48,7 +48,7 @@ export function ServiceProcessGrid({ config }: { config: ServicePageConfig }) {
       </Container>
       <div className="mx-auto grid w-full max-w-[720px] grid-cols-1 gap-y-6 px-5 sm:gap-y-8 sm:px-6 md:grid-cols-2 md:gap-x-8 md:gap-y-8 md:px-10 lg:max-w-[1550px] lg:grid-cols-6 lg:gap-x-[40px] lg:gap-y-[clamp(24px,2.6vw,46px)] lg:px-12">
         {config.process.steps.map((step, index) => (
-          <div key={step.number} className={gridPlacement[index]}>
+          <div key={step.number} className={gridPlacement[index]} data-reveal-child>
             <ProcessCard step={step} image={config.images.process[index]!} />
           </div>
         ))}

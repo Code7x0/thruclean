@@ -50,7 +50,7 @@ export function TrustBadgesSection() {
             className="absolute top-0 flex items-center gap-[25px]"
             style={{ left: badge.left }}
           >
-            <div className="relative flex h-[82px] w-[75px] shrink-0 items-center justify-center overflow-visible rounded-[15px] bg-pink">
+            <div className="relative flex h-[82px] w-[75px] shrink-0 items-center justify-center overflow-visible rounded-[15px] bg-pink motion-icon">
               <Image
                 src={badge.icon}
                 alt=""
@@ -78,7 +78,7 @@ export function TrustBadgesSection() {
               key={badge.label}
               className="flex w-[72%] shrink-0 snap-start items-center gap-2.5 sm:w-auto sm:shrink"
             >
-              <div className="relative flex h-14 w-12 shrink-0 items-center justify-center overflow-visible rounded-[12px] bg-pink sm:h-16 sm:w-14">
+              <div className="relative flex h-14 w-12 shrink-0 items-center justify-center overflow-visible rounded-[12px] bg-pink motion-icon sm:h-16 sm:w-14">
                 <Image
                   src={badge.icon}
                   alt=""

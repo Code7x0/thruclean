@@ -13,7 +13,7 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
-              className="relative block h-[100px] w-[180px]"
+              className="relative block h-[100px] w-[180px] transition-transform duration-200 ease-out hover:scale-[1.02]"
             >
               <Image
                 src={images.logoWhite}
@@ -39,7 +39,7 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[44px] items-center transition-opacity hover:text-white"
+                    className="motion-footer-link inline-flex min-h-[44px] items-center text-white/75 hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -55,7 +55,7 @@ export function SiteFooter() {
               <h2 className="font-display text-xl text-white">Phone</h2>
               <a
                 href={SITE.phoneHref}
-                className="font-body mt-3 inline-flex min-h-[44px] items-center text-[0.9375rem] text-white/75 transition-opacity hover:text-white"
+                className="motion-footer-link font-body mt-3 inline-flex min-h-[44px] items-center text-[0.9375rem] text-white/75 hover:text-white"
               >
                 {SITE.phone}
               </a>
@@ -64,7 +64,7 @@ export function SiteFooter() {
               <h2 className="font-display text-xl text-white">Email</h2>
               <a
                 href={SITE.emailHref}
-                className="font-body mt-3 inline-flex min-h-[44px] items-center break-all text-[0.9375rem] text-white/75 transition-opacity hover:text-white"
+                className="motion-footer-link font-body mt-3 inline-flex min-h-[44px] items-center break-all text-[0.9375rem] text-white/75 hover:text-white"
               >
                 {SITE.email}
               </a>
@@ -77,7 +77,7 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
-              className="relative block h-[130px] w-[240px]"
+              className="relative block h-[130px] w-[240px] transition-transform duration-200 ease-out hover:scale-[1.02]"
             >
               <Image
                 src={images.logoWhite}
@@ -103,7 +103,7 @@ export function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-[44px] items-center transition-opacity hover:text-white hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                      className="motion-footer-link inline-flex min-h-[44px] items-center text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                       {link.label}
                     </Link>
@@ -117,7 +117,7 @@ export function SiteFooter() {
                 <h2 className="font-display text-2xl text-white">Phone</h2>
                 <a
                   href={SITE.phoneHref}
-                  className="font-body mt-3 inline-flex min-h-[44px] items-center text-base text-white/80 transition-opacity hover:text-white"
+                  className="motion-footer-link font-body mt-3 inline-flex min-h-[44px] items-center text-base text-white/80 hover:text-white"
                 >
                   {SITE.phone}
                 </a>
@@ -126,7 +126,7 @@ export function SiteFooter() {
                 <h2 className="font-display text-2xl text-white">Email</h2>
                 <a
                   href={SITE.emailHref}
-                  className="font-body mt-3 inline-flex min-h-[44px] items-center break-all text-base text-white/80 transition-opacity hover:text-white"
+                  className="motion-footer-link font-body mt-3 inline-flex min-h-[44px] items-center break-all text-base text-white/80 hover:text-white"
                 >
                   {SITE.email}
                 </a>
@@ -140,7 +140,7 @@ export function SiteFooter() {
           <div className="lg:pr-14">
             <Link
               href="/"
-              className="relative block h-[164px] w-[304px]"
+              className="relative block h-[164px] w-[304px] transition-transform duration-200 ease-out hover:scale-[1.02]"
             >
               <Image
                 src={images.logoWhite}
@@ -167,7 +167,7 @@ export function SiteFooter() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="inline-block transition-opacity hover:text-white hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    className="motion-footer-link inline-block text-white/80 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
                     {link.label}
                   </Link>
@@ -181,7 +181,7 @@ export function SiteFooter() {
               <h2 className="font-display text-[1.875rem] text-white">Phone</h2>
               <a
                 href={SITE.phoneHref}
-                className="font-body mt-4 inline-flex min-h-[44px] items-center text-lg text-white/80 transition-opacity hover:text-white"
+                className="motion-footer-link font-body mt-4 inline-flex min-h-[44px] items-center text-lg text-white/80 hover:text-white"
               >
                 {SITE.phone}
               </a>
@@ -190,7 +190,7 @@ export function SiteFooter() {
               <h2 className="font-display text-[1.875rem] text-white">Email</h2>
               <a
                 href={SITE.emailHref}
-                className="font-body mt-4 inline-flex min-h-[44px] items-center break-all text-lg text-white/80 transition-opacity hover:text-white"
+                className="motion-footer-link font-body mt-4 inline-flex min-h-[44px] items-center break-all text-lg text-white/80 hover:text-white"
               >
                 {SITE.email}
               </a>

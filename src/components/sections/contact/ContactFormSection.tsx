@@ -10,7 +10,7 @@ import { CONTACT_DESKTOP_CONTENT_CLASS } from "@/lib/constants/contact-layout";
 import { cn } from "@/lib/utils";
 
 const inputClass =
-  "font-body w-full rounded-[11px] bg-white px-4 text-base text-black placeholder:text-[#3c3c3c]/90 transition-all duration-200 min-h-[48px] sm:min-h-[52px] sm:px-5 md:min-h-[56px] lg:min-h-[60px] lg:px-6 lg:text-lg 2xl:min-h-[75px] 2xl:text-2xl hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-navy/20";
+  "motion-input font-body w-full rounded-[11px] bg-white px-4 text-base text-black placeholder:text-[#3c3c3c]/90 min-h-[48px] sm:min-h-[52px] sm:px-5 md:min-h-[56px] lg:min-h-[60px] lg:px-6 lg:text-lg 2xl:min-h-[75px] 2xl:text-2xl hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-navy/20";
 
 type FormState = {
   firstName: string;
@@ -95,7 +95,7 @@ export function ContactFormSection() {
             {status === "success" ? (
               <p
                 role="status"
-                className="font-body mt-6 rounded-[11px] bg-white px-4 py-4 text-base leading-relaxed text-navy sm:mt-7 sm:px-5 sm:text-lg"
+                className="motion-success font-body mt-6 rounded-[11px] bg-white px-4 py-4 text-base leading-relaxed text-navy sm:mt-7 sm:px-5 sm:text-lg"
               >
                 {CONTACT_PAGE.form.successMessage}
               </p>
@@ -128,7 +128,10 @@ export function ContactFormSection() {
                           disabled={status === "loading"}
                           aria-invalid={Boolean(fieldErrors[field])}
                           aria-describedby={fieldErrors[field] ? `${field}-error` : undefined}
-                          className={cn(inputClass, fieldErrors[field] && "ring-2 ring-red-accent/40")}
+                          className={cn(
+                            inputClass,
+                            fieldErrors[field] && "ring-2 ring-red-accent/40 motion-shake",
+                          )}
                         />
                         {fieldErrors[field] ? (
                           <p id={`${field}-error`} className="font-body mt-1.5 text-sm text-red-accent">

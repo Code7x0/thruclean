@@ -30,12 +30,12 @@ export function IntroSection() {
         </div>
 
         {/* Image — Figma node 42:9: 813×929, flush right */}
-        <div className="relative mt-8 h-[min(420px,55vh)] w-full overflow-hidden bg-[#d9d9d9] sm:h-[min(540px,60vh)] lg:mt-0 lg:h-[800px] lg:w-[45%] lg:max-w-[800px] lg:shrink-0">
+        <div className="motion-image-zoom relative mt-8 h-[min(420px,55vh)] w-full overflow-hidden bg-[#d9d9d9] sm:h-[min(540px,60vh)] lg:mt-0 lg:h-[800px] lg:w-[45%] lg:max-w-[800px] lg:shrink-0">
           <Image
             src={images.introCleaner}
             alt="Professional cleaning a home exterior with specialized equipment"
             fill
-            className="object-cover"
+            className="motion-image-target object-cover"
             sizes="(max-width: 1024px) 100vw, 813px"
           />
         </div>

@@ -38,18 +38,19 @@ export function ServicesSection() {
           {services.map((service, index) => (
             <article
               key={service.title}
-              className={`flex flex-col overflow-hidden bg-red-tint ${
+              data-reveal-child
+              className={`motion-card flex flex-col overflow-hidden bg-red-tint ${
                 index === 2
                   ? "md:col-span-2 md:mx-auto md:w-[calc(50%-1rem)] lg:col-span-1 lg:w-auto"
                   : ""
               }`}
             >
-              <div className="relative aspect-[554/382] w-full overflow-hidden bg-[#d9d9d9]">
+              <div className="motion-image-zoom relative aspect-[554/382] w-full overflow-hidden bg-[#d9d9d9]">
                 <Image
                   src={service.image}
                   alt={service.title}
                   fill
-                  className="object-cover"
+                  className="motion-image-target object-cover"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                 />
               </div>
