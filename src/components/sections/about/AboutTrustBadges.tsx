@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ABOUT_PAGE } from "@/lib/constants/about-page";
 import { aboutImages } from "@/lib/assets";
-import { cn } from "@/lib/utils";
 
 const iconMap = {
   trustExperience: aboutImages.trustExperience,
@@ -15,7 +14,7 @@ const boxClass =
   "relative mx-auto flex shrink-0 items-center justify-center overflow-hidden bg-pink h-[70px] w-[76px] sm:h-[81px] sm:w-[88px] md:h-[88px] md:w-[95px] lg:h-[95px] lg:w-[103px]";
 
 const iconClass =
-  "h-[51px] w-[52px] object-contain sm:h-[56px] sm:w-[57px] md:h-[61px] md:w-[62px] lg:h-[70px] lg:w-[71px]";
+  "h-[51px] w-[52px] object-contain mix-blend-multiply sm:h-[56px] sm:w-[57px] md:h-[61px] md:w-[62px] lg:h-[70px] lg:w-[71px]";
 
 const labelClass =
   "font-body mt-2.5 flex max-w-[130px] flex-col items-center text-sm font-medium leading-[1.3] text-navy sm:mt-3 sm:max-w-[140px] sm:text-base md:max-w-[155px] md:text-lg lg:mt-3.5 lg:max-w-[170px] lg:text-xl";
@@ -37,8 +36,6 @@ function TrustBadgeItem({
   label: readonly string[];
   scale: number;
 }) {
-  const isOsha = icon === "trustOsha";
-
   return (
     <li className={itemClass}>
       <div className={boxClass}>
@@ -48,7 +45,7 @@ function TrustBadgeItem({
           aria-hidden
           width={71}
           height={70}
-          className={cn(iconClass, isOsha && "mix-blend-multiply")}
+          className={iconClass}
           style={{ transform: `scale(${scale})` }}
         />
       </div>

@@ -2,7 +2,7 @@
 $about_page  = thruclean_get_site()['about_page'];
 $badges      = $about_page['trust_badges'];
 $box_class   = 'relative mx-auto flex shrink-0 items-center justify-center overflow-hidden bg-pink h-[70px] w-[76px] sm:h-[81px] sm:w-[88px] md:h-[88px] md:w-[95px] lg:h-[95px] lg:w-[103px]';
-$icon_class  = 'h-[51px] w-[52px] object-contain sm:h-[56px] sm:w-[57px] md:h-[61px] md:w-[62px] lg:h-[70px] lg:w-[71px]';
+$icon_class  = 'h-[51px] w-[52px] object-contain mix-blend-multiply sm:h-[56px] sm:w-[57px] md:h-[61px] md:w-[62px] lg:h-[70px] lg:w-[71px]';
 $label_class = 'font-body mt-2.5 flex max-w-[130px] flex-col items-center text-sm font-medium leading-[1.3] text-navy sm:mt-3 sm:max-w-[140px] sm:text-base md:max-w-[155px] md:text-lg lg:mt-3.5 lg:max-w-[170px] lg:text-xl';
 
 /**
@@ -12,7 +12,6 @@ function thruclean_about_trust_badge_item( $badge ) {
 	global $box_class, $icon_class, $label_class;
 
 	$scale      = isset( $badge['icon_scale'] ) ? (float) $badge['icon_scale'] : 1;
-	$icon_extra = false !== strpos( $badge['icon'], 'trust-osha' ) ? ' mix-blend-multiply' : '';
 	?>
 	<li class="flex w-[42%] shrink-0 snap-start flex-col items-center text-center md:w-auto md:shrink">
 		<div class="<?php echo esc_attr( $box_class ); ?>">
@@ -22,7 +21,7 @@ function thruclean_about_trust_badge_item( $badge ) {
 				aria-hidden="true"
 				width="71"
 				height="70"
-				class="<?php echo esc_attr( $icon_class . $icon_extra ); ?>"
+				class="<?php echo esc_attr( $icon_class ); ?>"
 				style="transform: scale(<?php echo esc_attr( (string) $scale ); ?>);"
 			/>
 		</div>
