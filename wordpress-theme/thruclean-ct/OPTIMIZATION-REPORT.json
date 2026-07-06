@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "original_theme_size_mb": 122.34,
+  "optimized_theme_size_mb": 8.3,
+  "optimized_zip_size_mb": 7.7,
+  "original_raster_assets_mb": 121,
+  "optimized_webp_assets_mb": 6.2,
+  "raster_files_found": 137,
+  "unique_images_converted": 97,
+  "webp_files_on_disk": 97,
+  "duplicate_files_consolidated": 39,
+  "raster_files_removed": 137,
+  "reference_replacements": 63,
+  "shared_assets_created": 16,
+  "webp_quality": 82,
+  "failures": [],
+  "skipped_formats": [
+    "SVG vector assets (icons, diagrams) — kept as-is, already optimal"
+  ],
+  "notes": [
+    "Identical images consolidated into assets/images/shared/",
+    "All PHP templates, JSON configs, and template parts updated to .webp paths",
+    "No JPG/PNG references remain in theme code"
+  ]
+}

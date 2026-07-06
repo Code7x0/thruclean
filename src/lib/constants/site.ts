@@ -17,7 +17,7 @@ export const CONTACT_PATH = "/contact" as const;
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/#services", hasDropdown: true },
   { label: "Contact us", href: CONTACT_PATH },
 ] as const;
@@ -30,7 +30,7 @@ export const SERVICE_LINKS = [
 
 export const FOOTER_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "House Washing", href: "/house-washing" },
   { label: "Window Cleaning", href: "/window-cleaning" },
   { label: "Solar Panel Cleaning", href: "/solar-panel-cleaning" },

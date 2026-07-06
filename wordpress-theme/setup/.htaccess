@@ -1,0 +1,13 @@
+# Copy this file to your WordPress ROOT (same folder as wp-config.php).
+# If WordPress is in a subfolder, adjust RewriteBase and the RewriteRule path (see README).
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress

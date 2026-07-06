@@ -128,22 +128,22 @@ export const SOLAR_PANEL_CLEANING_PAGE: ServicePageConfig = {
           "Larger residential arrays require careful, consistent cleaning across every panel for balanced system efficiency.",
       },
       {
-        title: "Commercial Solar Arrays",
+        title: "Panels Affected by Pollen and Tree Coverage",
         imageKey: "typeCommercial",
         description:
-          "Commercial solar investments depend on consistent output. We provide professional cleaning for business arrays with scheduling that minimizes disruption.",
+          "Homes surrounded by trees or exposed to heavy seasonal pollen often experience faster buildup. Professional cleaning helps prevent reduced output.",
       },
       {
-        title: "Steep-Roof Installations",
+        title: "Bird Dropping and Debris Removal",
         imageKey: "typeSteepRoof",
         description:
-          "Steep or complex roof layouts require professional access and technique. We clean safely and effectively without compromising panel integrity.",
+          "Organic debris and bird droppings can create concentrated shading on solar panels. We remove buildup safely without damaging the surface.",
       },
       {
-        title: "Seasonal Maintenance Plans",
+        title: "Preventative Solar Maintenance Cleaning",
         imageKey: "typeMaintenance",
         description:
-          "Regular cleaning keeps production consistent. Many Connecticut homeowners schedule annual or bi-annual service to protect their solar investment.",
+          "Routine professional cleaning helps maintain the long-term efficiency and appearance of your solar investment.",
       },
     ],
   },

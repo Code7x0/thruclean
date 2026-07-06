@@ -128,22 +128,22 @@ export const WINDOW_CLEANING_PAGE: ServicePageConfig = {
           "Second-story and hard-to-reach windows require the right tools and safety techniques. We clean elevated windows safely and efficiently.",
       },
       {
-        title: "Screens & Tracks",
+        title: "Window Screens",
         imageKey: "typeScreens",
         description:
-          "We go beyond the glass. Screens, tracks, and sills are cleaned as part of our process so the entire window system looks and functions its best.",
+          "Dirty screens reduce airflow and affect window appearance. We remove built-up dust, pollen, and debris for a cleaner overall finish.",
       },
       {
-        title: "Skylights & Specialty Glass",
+        title: "Window Frames and Sills",
         imageKey: "typeSkylights",
         description:
-          "Skylights, transoms, and specialty glass require careful handling. We clean elevated and custom window styles safely with professional equipment.",
+          "Frames and sills often trap dirt, cobwebs, and buildup. We clean these details thoroughly to complete the finished look.",
       },
       {
-        title: "French Doors & Bay Windows",
+        title: "Sliding Glass Doors",
         imageKey: "typeFrenchDoors",
         description:
-          "Multi-panel windows and bay configurations need detail-focused cleaning on every pane. We ensure uniform clarity across complex window layouts.",
+          "Glass patio and sliding doors quickly show fingerprints and streaks. Professional cleaning restores their clarity and brightness.",
       },
     ],
   },
